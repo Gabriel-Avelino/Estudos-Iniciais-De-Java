@@ -1,0 +1,32 @@
+// Plugins necessários
+apply plugin: 'java'
+apply plugin: 'jacoco'
+apply plugin: 'application'
+
+// Classe principal do seu projeto Swing
+mainClassName = 'MinhaPrimeiraInterfaceGrafica.Main'
+
+// Informações do projeto
+group = 'com.minhaempresa'
+version = '1.0'
+
+// Repositórios
+repositories {
+    mavenCentral()
+}
+
+// Dependências
+dependencies {
+    // Swing já está incluso no JDK, não é necessário adicionar nada extra
+    // (opcional) Tema moderno:
+    // implementation 'com.formdev:flatlaf:3.3'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Configuração de compilação
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    sourceCompatibility = '14'
+    targetCompatibility = '14'
+}
